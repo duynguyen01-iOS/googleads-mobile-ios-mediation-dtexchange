@@ -22,14 +22,10 @@ let package = Package(
   products: [
     .library(
       name: "DTExchangeAdapterTarget",
-      targets: ["DTExchangeAdapterTarget"]
+      targets: ["DTExchangeAdapterTarget", "DTExchangeSDK"]
     )
   ],
   dependencies: [
-    .package(
-      url: "https://github.com/inner-active/DTExchangeSDK-iOS-SPM.git",
-      exact: "8.4.5"
-    ),
     .package(
       url: "https://github.com/googleads/swift-package-manager-google-mobile-ads.git",
       from: "13.0.0"
@@ -40,7 +36,6 @@ let package = Package(
       name: "DTExchangeAdapterTarget",
       dependencies: [
         .target(name: "DTExchangeAdapter"),
-        .product(name: "DTExchangeSDK", package: "DTExchangeSDK-iOS-SPM"),
         .product(name: "GoogleMobileAds", package: "swift-package-manager-google-mobile-ads"),
       ],
       path: "DTExchangeAdapterTarget"
@@ -48,8 +43,14 @@ let package = Package(
     .binaryTarget(
       name: "DTExchangeAdapter",
       url:
-        "https://dl.google.com/googleadmobadssdk/mediation/ios/dtexchange/DTExchangeAdapter-8.4.5.0.zip",
-      checksum: "d128340f3c4a74d34410aff1677f4289262105ceea433075237675f7c01d24ae"
+        "https://dl.google.com/googleadmobadssdk/mediation/ios/dtexchange/DTExchangeAdapter-8.4.4.1.zip",
+      checksum: "f9ac9ca90a8b234f5e2e7e32112b7b5cad89773d8ff873004cb8ede073480a40"
+    ),
+    .binaryTarget(
+      name: "DTExchangeSDK",
+      url:
+        "https://cdn2.inner-active.mobi/fmp-sdk/files/DTExchangeSDK-iOS-v8.4.4.zip",
+      checksum: "c436700a411c96736355219b2ddb1bd802eb5860c9ee73d09b2cfcdd63c77a53"
     ),
   ]
 )
